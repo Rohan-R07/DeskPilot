@@ -54,3 +54,16 @@ Chronological record of milestones, setup steps, and troubleshooting events.
 - **Result:** Documentation architecture created and validated.
 - **Files affected:** `AGENTS.md`, `README.md`, `docs/*`, `.agents/rules/*`, `.agents/skills/*/SKILL.md`.
 - **Next step:** Verify first app launch on the physical iPhone, initialize Git, and begin Phase 1 UI shell planning.
+
+### Entry 5 — Phase 1 Native SwiftUI Implementation from Google Stitch
+- **Date:** 2026-12-29
+- **Area:** iOS App / Design System / All 8 Screens
+- **Problem or task:** Retrieve the 8 selected screens and design system from Google Stitch (`7309651546233839416`) and implement them as a native iOS 17+ SwiftUI app optimized for iPhone 12 mini.
+- **Actions:**
+  - Retrieved design system (`DeskPilot Hardware Deck`) and all 8 screen HTML references via Stitch MCP.
+  - Created `DesignSystem/` (`DeskTheme.swift`, `GlassModifiers.swift`), `Models/` (`DeskPilotModels.swift`, `MockData.swift`), `ViewModels/` (`DeskPilotStore.swift`), `Components/` (`StatusHeaderBar.swift`, `NavigationChrome.swift`, `MetricCard.swift`), and `Views/` covering all 8 screens + `MoreHubView`.
+  - Used `GeometryReader` for portrait 5-item floating bottom bar (`Dashboard`, `Workspaces`, `Developer`, `Remote`, `More`) and landscape leading vertical rail.
+  - Kept `Package.swift` and `xtool.yml` untouched. Marked all telemetry and controls explicitly as `DEMO DATA`.
+- **Result:** All 8 native SwiftUI screens implemented. Build/signing/install/launch verification is **pending** in the interactive WSL2 shell (`xtool` AppImage requires FUSE; `swift` not on sandbox PATH).
+- **Files affected:** `Sources/DeskPilot/**`, `docs/PROJECT_STATUS.md`, `docs/DEVELOPMENT_LOG.md`, `docs/SESSION_HANDOVER.md`.
+- **Next step:** Run `xtool dev build` and `xtool dev run --usb` in WSL2, fix any compiler errors if reported, and validate all 8 screens on the iPhone 12 mini.

@@ -27,3 +27,15 @@ Short Architecture Decision Records (ADRs) capturing key technical choices.
 - **Context:** Multiple AI coding sessions and troubleshooting cycles can lose context or repeat failed experiments.
 - **Decision:** Maintain `AGENTS.md`, `docs/`, `.agents/rules/`, and `.agents/skills/` inside the repository and update them at the end of every meaningful session.
 - **Consequences:** Any new agent can resume accurately while separating verified facts from unverified history.
+
+### ADR-005: Strict Landscape-Only Orientation
+- **Status:** Accepted
+- **Context:** DeskPilot is designed as a dedicated iPhone 12 mini hardware control deck (`812 × 375pt` landscape), matching the Stitch **DeskPilot Hardware Deck** design system.
+- **Decision:** DeskPilot operates **exclusively in landscape** (Landscape Left and Landscape Right). Portrait layouts, portrait fallbacks, and portrait bottom-navigation bars are removed.
+- **Configuration Note:** `xtool.yml` / SwiftPM do not yet declare a custom `Info.plist`. To enforce landscape-only at the iOS OS level, add `UISupportedInterfaceOrientations` with only `UIInterfaceOrientationLandscapeLeft` and `UIInterfaceOrientationLandscapeRight` via `xtool`'s supported `infoPath` / `Info.plist` configuration before final release.
+
+### ADR-006: Native Apple Liquid Glass & iOS 26 Deployment Target Recommendation
+- **Status:** Proposed (pending approval to update `Package.swift`)
+- **Context:** Native Apple Liquid Glass APIs (`glassEffect()`, `GlassEffectContainer`, native glass button/toolbar styles) require **iOS 26+**. The current `Package.swift` targets `.iOS(.v17)`. The test device (iPhone 12 mini) is reported on iOS 27.3.1, which supports native Liquid Glass.
+- **Decision:** Recommend raising `Package.swift` minimum deployment target from `.iOS(.v17)` to `.iOS(.v26)` so DeskPilot uses official native Apple Liquid Glass APIs directly without relying on custom blur/opacity imitations.
+- **Compatibility Implications:** Raising the target drops support for iOS 17–25 devices. No change has been made to `Package.swift` yet pending developer confirmation of the SDK support and minimum OS decision.

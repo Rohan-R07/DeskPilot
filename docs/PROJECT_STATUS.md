@@ -49,21 +49,30 @@ The initial Swift package and placeholder SwiftUI app exist in the repository. P
 
 ## Currently In Progress
 
-- Confirming Developer Mode is enabled and developer certificate is trusted on the iPhone 12 mini.
-- Verifying the first successful launch of DeskPilot on the physical iPhone.
+- Building and verifying the new Phase 1 Stitch-based native SwiftUI app (all 8 screens) on the physical iPhone 12 mini via `xtool dev run --usb`.
 
----
+## Completed (Code Implemented — Pending Build/Device Verification)
+
+- [x] **Design system (`DeskTheme`, `GlassModifiers`):** Deep charcoal `#090B12`, electric violet `#8875FF`, cyan `#4BCFFF`, ambient orbs, native `.ultraThinMaterial` Liquid Glass fallback for iOS 17+.
+- [x] **Adaptive navigation shell:** `GeometryReader`-based portrait floating 5-item bottom bar (`Dashboard`, `Workspaces`, `Developer`, `Remote`, `More`) and landscape leading `56pt` vertical rail.
+- [x] **All 8 Stitch screens implemented natively in SwiftUI (DEMO DATA only):**
+  - Dashboard (Normal Mode)
+  - Dashboard (Edit Mode + Inspector sheet)
+  - Remote Control (touchpad coordinate preview, modifiers, media keys, shortcuts)
+  - Workspace Manager (filters, Create Page sheet, Page Actions)
+  - Developer Workspace
+  - DSA & Learning (under `More`)
+  - Testing & Diagnostics (under `More`)
+  - Widget Library (under `More` + `Add Widget to Page`)
+- [x] Git repository initialized (commit `fb75987`).
 
 ## Not Started
 
-- Git repository initialization (`git init` and initial commit).
 - Replacing placeholder `bundleID` (`com.example.DeskPilot`) in `xtool.yml` if desired.
-- Replacing placeholder `ContentView.swift` text with the DeskPilot Phase 1 UI shell.
 - Unit tests / test target in `Package.swift`.
 - Native Windows monitoring agent (Python / FastAPI / WebSockets / psutil).
 - PC connection, pairing, authentication, and TLS.
-- Real-time CPU, RAM, GPU, temperature, disk, and network monitoring.
-- Process monitoring, remote touchpad, keyboard, media controls, and power controls.
+- Live hardware telemetry (CPU, RAM, GPU, temperatures, disk, network) replacing `DEMO DATA`.
 
 ---
 

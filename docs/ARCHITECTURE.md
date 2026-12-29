@@ -12,16 +12,19 @@ iPhone (DeskPilot iOS App)  <---- Local Network (TLS / WebSockets / HTTP) ----> 
 
 ---
 
-## 2. iOS Application (Proposed Modular MVVM)
+## 2. iOS Application (Landscape-Only Modular MVVM)
 
+- **Orientation:** **Strict Landscape-Only** (Landscape Left & Landscape Right). Primary viewport: iPhone 12 mini (`812 × 375pt` safe-area-aware). No portrait layouts or portrait bottom-navigation bars.
+- **Visual System:** Native **Apple Liquid Glass** (official APIs on iOS 26+; see ADR-006 in `ENGINEERING_DECISIONS.md` for the recommended `.iOS(.v17)` → `.iOS(.v26)` deployment target update).
+- **Navigation:** Persistent compact `56pt` leading vertical navigation rail with direct access to all 7 destinations (`Dashboard`, `Workspaces`, `Developer`, `Remote`, `DSA`, `Testing`, `Widgets`), plus `Dashboard (Edit Mode)` toggled in-place.
 - **Currently implemented:**
-  - `Sources/DeskPilot/DeskPilotApp.swift` — `@main` SwiftUI app entry point.
-  - `Sources/DeskPilot/ContentView.swift` — minimal placeholder view.
+  - `Sources/DeskPilot/DesignSystem/` — `DeskTheme`, `GlassModifiers`
+  - `Sources/DeskPilot/Models/` — typed models + clearly labeled `DEMO DATA`
+  - `Sources/DeskPilot/ViewModels/DeskPilotStore.swift` — local state
+  - `Sources/DeskPilot/Components/` — `StatusHeaderBar`, `LeadingNavRail`, `MetricCard`, `SparklineChart`
+  - `Sources/DeskPilot/Views/` — all 8 Stitch screens
 - **Planned layers:**
-  - **Views (SwiftUI):** Dashboard, metric cards, charts (Swift Charts), process list, remote touchpad/keyboard, media/power controls, pairing/settings.
-  - **ViewModels (`@Observable` / `ObservableObject`):** UI state, command dispatch, metric stream binding.
   - **Services / Networking:** `URLSession` REST client, WebSocket streaming client, `Network` framework local discovery (e.g., Bonjour/mDNS), reconnection/backoff logic.
-  - **Models:** Strictly typed `Codable` structs for metrics, processes, host info, commands, and errors.
   - **Security:** Keychain wrapper for pairing tokens, session credentials, and pinned host identity.
 
 ---
